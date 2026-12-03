@@ -9,6 +9,8 @@
 - Santiago Zapata Aristizabal  
 - Andres Juan Vasquez Prado
 
+**HMI en línea:** https://juanvasquez2-cmd.github.io/Proyecto_Final_Medidas_Instrumentacion/hmi/
+
 ---
 
 ## 1. Descripción general
