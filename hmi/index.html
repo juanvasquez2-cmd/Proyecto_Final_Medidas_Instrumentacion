@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMI - Sistema de extracción de aire</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!-- ============ Barra superior: navegación y reproducción ============ -->
+<header>
+  <div class="titulo">
+    <strong>Sistema de extracción de aire</strong>
+    <span class="sub">Planta de manufactura · Supervisión de condición</span>
+  </div>
+  <nav class="pestanas" aria-label="Pantallas">
+    <button class="nav activo" data-vista="general">Vista general</button>
+    <button class="nav" data-vista="detalle">Detalle y diagnóstico</button>
+    <button class="nav" data-vista="alarmas">Alarmas <span id="cuentaAlarmas" class="cuenta">0</span></button>
+    <button class="nav" data-vista="instrumentos">Instrumentos</button>
+  </nav>
+  <div class="estado-com"><span id="com" class="punto"></span> DAQ NI USB-6211 · <span id="reloj">t = 0,0 min</span></div>
+</header>
+
+<section class="controles">
+  <label>Escenario
+    <select id="escenario">
+      <option value="normal">1 · Operación normal</option>
+      <option value="filtro">2 · Obstrucción progresiva del filtro</option>
+      <option value="rodamiento">3 · Falla progresiva del rodamiento</option>
+    </select>
+  </label>
+  <button id="btnPlay" class="ctrl">Reproducir</button>
+  <button id="btnReiniciar" class="ctrl">Reiniciar</button>
+  <label>Velocidad
+    <select id="velocidad">
+      <option value="1">1 muestra/s</option>
+      <option value="4" selected>4 muestras/s</option>
+      <option value="12">12 muestras/s</option>
+    </select>
+  </label>
+  <input id="barra" type="range" min="0" max="359" value="0" aria-label="Posición en el registro">
+  <span class="nota">Cada muestra = 10 s de proceso (tiempo comprimido)</span>
+</section>
+
+<main>
+<!-- ======================== VISTA GENERAL ========================== -->
+<div id="vista-general" class="vista activa">
+  <div class="fila-sup">
+    <div class="panel sinoptico">
+      <h2>Sinóptico del proceso</h2>
+      <svg id="svgProceso" viewBox="0 0 760 350" role="img" aria-label="Sinóptico del sistema de extracción">
+        <defs>
+          <marker id="flecha" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto">
+            <path d="M0,0 L16,8 L0,16 z" fill="#6b6b6b"/>
+          </marker>
+        </defs>
+        <!-- línea de proceso -->
+        <line x1="15" y1="190" x2="105" y2="190" class="proc" marker-end="url(#flecha)"/>
+        <text x="12" y="176" class="lbl">Entrada de aire</text>
+        <rect x="110" y="140" width="70" height="100" class="equipo"/>
+        <line x1="110" y1="240" x2="180" y2="140" class="equipo-fino" stroke-dasharray="5 4"/>
+        <text x="145" y="258" class="lbl c">F-101 Filtro de bolsas</text>
+        <line x1="180" y1="190" x2="300" y2="190" class="proc"/>
+        <circle cx="350" cy="190" r="50" class="equipo"/>
+        <text x="350" y="195" class="lbl c">K-101</text>
+        <text x="350" y="258" class="lbl c">Ventilador centrífugo</text>
+        <line x1="350" y1="140" x2="350" y2="40" class="proc" marker-end="url(#flecha)"/>
+        <text x="358" y="48" class="lbl">Descarga</text>
+        <line x1="400" y1="190" x2="472" y2="190" class="eje"/>
+        <rect id="rodamiento" x="425" y="178" width="22" height="24" class="rodamiento"/>
+        <circle cx="510" cy="190" r="38" class="equipo"/>
+        <text x="510" y="197" class="lbl c grande">M</text>
+        <text x="510" y="146" class="lbl c">M-101 · 7,5 kW</text>
+        <text id="estadoMotor" x="510" y="243" class="lbl c">En servicio</text>
+        <line x1="510" y1="228" x2="510" y2="345" class="cable"/>
+        <text x="518" y="340" class="lbl">440 V · 60 Hz</text>
+        <!-- conexiones de instrumentos -->
+        <polyline points="98,190 98,78 123,78" class="imp"/>
+        <polyline points="192,190 192,78 167,78" class="imp"/>
+        <line x1="470" y1="110" x2="436" y2="178" class="imp"/>
+        <line x1="470" y1="278" x2="436" y2="202" class="imp"/>
+        <line x1="578" y1="300" x2="510" y2="300" class="imp"/>
+        <!-- burbujas ISA-5.1 (instrumentos de campo) -->
+        <g class="burbuja"><circle cx="145" cy="78" r="22"/><text x="145" y="74">PDT</text><text x="145" y="90">103</text></g>
+        <g class="burbuja"><circle cx="470" cy="88" r="22"/><text x="470" y="84">VT</text><text x="470" y="100">101</text></g>
+        <g class="burbuja"><circle cx="470" cy="300" r="22"/><text x="470" y="296">TT</text><text x="470" y="312">104</text></g>
+        <g class="burbuja"><circle cx="600" cy="300" r="22"/><text x="600" y="296">IT</text><text x="600" y="312">102</text></g>
+        <!-- cajas de valor (se llenan desde app.js) -->
+        <g id="caja-PDT-103" class="caja" transform="translate(172,6)"></g>
+        <g id="caja-VT-101"  class="caja" transform="translate(500,52)"></g>
+        <g id="caja-TT-104"  class="caja" transform="translate(268,284)"></g>
+        <g id="caja-IT-102"  class="caja" transform="translate(560,214)"></g>
+      </svg>
+    </div>
+
+    <div class="panel diagnostico">
+      <h2>Diagnóstico automático</h2>
+      <div id="diagCaja" class="diag">
+        <div class="diag-sev"><span id="diagIcono" class="icono"></span><span id="diagSev">NORMAL</span></div>
+        <p id="diagTexto">-</p>
+        <p class="accion"><strong>Acción recomendada:</strong> <span id="diagAccion">-</span></p>
+        <ul id="diagOtros"></ul>
+      </div>
+      <h3>Estado de las variables</h3>
+      <div id="barras"></div>
+      <h3>Indicadores clave</h3>
+      <table class="tabla" id="clave"></table>
+    </div>
+  </div>
+
+  <div class="panel tendencias">
+    <h2>Tendencias (últimos 60 min)</h2>
+    <div class="graficas">
+      <canvas id="tend-VT-101" height="150"></canvas>
+      <canvas id="tend-IT-102" height="150"></canvas>
+      <canvas id="tend-PDT-103" height="150"></canvas>
+      <canvas id="tend-TT-104" height="150"></canvas>
+    </div>
+  </div>
+
+  <div class="panel resumen-alarmas">
+    <h2>Alarmas activas</h2>
+    <table class="tabla"><thead><tr><th></th><th>Hora</th><th>Tag</th><th>Descripción</th><th>Prioridad</th><th>Estado</th></tr></thead>
+      <tbody id="alarmasActivas"></tbody></table>
+  </div>
+</div>
+
+<!-- ================== DETALLE Y DIAGNÓSTICO (nivel 3) ================= -->
+<div id="vista-detalle" class="vista">
+  <div class="fila-3">
+    <div class="panel"><h2>Espectro de vibración VT-101 (velocidad)</h2><canvas id="espVib" height="230"></canvas>
+      <p class="nota">Ventana de 2 s, Hann, Δf = 0,5 Hz. Marcas: 1X = giro, BPFO = paso de bolas por la pista exterior (SNR 6207).</p></div>
+    <div class="panel"><h2>Espectro de envolvente VT-101 (2-5 kHz)</h2><canvas id="espEnv" height="230"></canvas>
+      <p class="nota">Pasa-banda alrededor de la resonancia, transformada de Hilbert y FFT. Picos en BPFO = impactos del rodamiento.</p></div>
+    <div class="panel"><h2>Espectro de corriente IT-102 (MCSA)</h2><canvas id="espCor" height="230"></canvas>
+      <p class="nota">dB respecto a la fundamental de 60 Hz; armónicos de la red.</p></div>
+  </div>
+  <div class="panel"><h2>Señal VT-101 antes y después del filtro digital (100 ms)</h2><canvas id="senalVib" style="height:200px"></canvas>
+    <p class="nota">Gris: aceleración adquirida. Azul: Butterworth pasa-banda 10-1000 Hz de orden 4 aplicado con filtfilt (sin desfase).</p></div>
+  <div class="fila-2">
+    <div class="panel"><h2>Indicadores calculados</h2><table class="tabla" id="tablaInd"></table></div>
+    <div class="panel"><h2>Comparación de los tres escenarios (valor final)</h2><table class="tabla" id="tablaComp"></table>
+      <p class="nota">El diagnóstico se obtiene sólo de las mediciones: el software no recibe el nombre del escenario.</p></div>
+  </div>
+</div>
+
+<!-- =========================== ALARMAS ============================== -->
+<div id="vista-alarmas" class="vista">
+  <div class="panel">
+    <h2>Registro de alarmas <button id="btnReconocer" class="ctrl peq">Reconocer todas</button></h2>
+    <table class="tabla"><thead><tr><th></th><th>Hora</th><th>Tag</th><th>Descripción</th><th>Valor</th><th>Prioridad</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="registroAlarmas"></tbody></table>
+    <p class="nota">Una alarma parpadea hasta que el operador la reconoce. La prioridad se indica con color, forma y texto (ISA-101).</p>
+  </div>
+</div>
+
+<!-- ========================= INSTRUMENTOS =========================== -->
+<div id="vista-instrumentos" class="vista">
+  <div class="panel"><h2>Lista de instrumentos y canales de adquisición</h2><table class="tabla" id="tablaInst"></table>
+    <h3>¿Cómo llegan los datos a la HMI?</h3>
+    <ol class="flujo">
+      <li><code>generar_datos.py</code> simula el proceso, los sensores, el acondicionamiento y la DAQ, y calcula indicadores y diagnóstico.</li>
+      <li>El resultado se escribe en <code>hmi/datos_simulados.js</code> (objeto <code>DATOS</code>, una muestra cada 10 s de proceso).</li>
+      <li>Esta página carga ese archivo y lo reproduce muestra a muestra, como si llegaran desde la tarjeta: actualiza valores, tendencias, alarmas y diagnóstico.</li>
+    </ol>
+    <p class="nota" id="infoDatos"></p>
+  </div>
+</div>
+</main>
+
+<script src="datos_simulados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

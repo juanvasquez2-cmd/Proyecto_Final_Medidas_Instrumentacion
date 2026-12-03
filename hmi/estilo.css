@@ -1,0 +1,101 @@
+/* Estilo de alto desempeño según ISA-101:
+   - fondo gris neutro, equipos en gris, sin degradados ni 3D;
+   - el color saturado se reserva para alarmas (amarillo = advertencia, rojo = alarma);
+   - la prioridad también se indica con forma y texto (no sólo con color). */
+:root {
+  --fondo: #dcdcdc; --panel: #ebebeb; --borde: #b4b4b4;
+  --texto: #1f1f1f; --tenue: #5f5f5f; --equipo: #6b6b6b; --proceso: #8a8a8a;
+  --valor: #1c2f4a; --linea: #3d5a80;
+  --adv: #f2b200; --alarma: #d0021b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+       font: 13px/1.35 "Segoe UI", Arial, sans-serif; }
+header { display: flex; align-items: center; gap: 18px; padding: 8px 14px;
+         background: #cfcfcf; border-bottom: 1px solid var(--borde); flex-wrap: wrap; }
+.titulo strong { font-size: 15px; display: block; }
+.titulo .sub { color: var(--tenue); font-size: 12px; }
+.pestanas { display: flex; gap: 4px; }
+button { font: inherit; cursor: pointer; }
+.nav { background: #e4e4e4; border: 1px solid var(--borde); padding: 6px 12px; border-radius: 3px; color: var(--texto); }
+.nav.activo { background: #fff; font-weight: 600; border-bottom: 3px solid var(--linea); }
+.cuenta { display: inline-block; min-width: 18px; padding: 0 4px; border-radius: 9px; background: #9a9a9a; color: #fff; font-size: 11px; text-align: center; }
+.cuenta.hay { background: var(--alarma); }
+.estado-com { margin-left: auto; color: var(--tenue); }
+.punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #7a7a7a; border: 1px solid #444; }
+.punto.ok { background: #9db89d; }
+
+.controles { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: var(--panel);
+             border-bottom: 1px solid var(--borde); flex-wrap: wrap; }
+.controles select { font: inherit; padding: 3px; margin-left: 4px; }
+.ctrl { background: #fafafa; border: 2px solid var(--linea); color: var(--linea); padding: 5px 14px; border-radius: 3px; font-weight: 600; }
+.ctrl.peq { padding: 2px 8px; font-size: 12px; margin-left: 10px; }
+#barra { flex: 1; min-width: 160px; }
+.nota { color: var(--tenue); font-size: 11.5px; margin: 4px 0; }
+
+main { padding: 10px 14px; }
+.vista { display: none; }
+.vista.activa { display: block; }
+.panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 3px; padding: 8px 10px; margin-bottom: 10px; }
+h2 { font-size: 13px; margin: 0 0 6px; color: #333; font-weight: 600; }
+h3 { font-size: 12.5px; margin: 10px 0 4px; color: #333; }
+.fila-sup { display: grid; grid-template-columns: 1.75fr 1fr; gap: 10px; }
+.fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fila-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media (max-width: 1000px) { .fila-sup, .fila-2, .fila-3 { grid-template-columns: 1fr; } }
+
+/* ---------- sinóptico ---------- */
+#svgProceso { width: 100%; height: auto; background: #e6e6e6; display: block; }
+td svg { vertical-align: middle; }
+.proc { stroke: var(--proceso); stroke-width: 6; fill: none; }
+.equipo { fill: #d4d4d4; stroke: var(--equipo); stroke-width: 2.5; }
+.equipo-fino { stroke: var(--equipo); stroke-width: 1.2; }
+.eje { stroke: var(--equipo); stroke-width: 4; }
+.cable { stroke: var(--equipo); stroke-width: 1.5; }
+.rodamiento { fill: #bdbdbd; stroke: var(--equipo); stroke-width: 1.5; }
+.imp { stroke: #777; stroke-width: 1.2; fill: none; }
+.lbl { font-size: 12px; fill: #333; }
+.lbl.c { text-anchor: middle; }
+.lbl.grande { font-size: 20px; font-weight: 700; }
+.burbuja circle { fill: #f4f4f4; stroke: #333; stroke-width: 1.5; }
+.burbuja text { font-size: 11.5px; text-anchor: middle; fill: #111; font-weight: 600; }
+.caja rect.fondo { fill: #f7f7f7; stroke: #8f8f8f; stroke-width: 1; }
+.caja .tag { font-size: 10.5px; fill: var(--tenue); }
+.caja .val { font-size: 17px; font-weight: 700; fill: var(--valor); }
+.caja .uni { font-size: 11px; fill: var(--tenue); }
+.caja.adv rect.fondo { stroke: var(--adv); stroke-width: 3; }
+.caja.alarma rect.fondo { stroke: var(--alarma); stroke-width: 3; }
+.ind-alarma text { font-size: 11px; font-weight: 700; text-anchor: middle; }
+.parpadeo { animation: parpadeo 1s steps(2, start) infinite; }
+@keyframes parpadeo { to { opacity: 0.25; } }
+
+/* ---------- diagnóstico ---------- */
+.diag { border: 2px solid #9a9a9a; background: #f4f4f4; padding: 8px 10px; border-radius: 3px; }
+.diag.adv { border-color: var(--adv); }
+.diag.alarma { border-color: var(--alarma); }
+.diag-sev { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.diag p { margin: 6px 0; }
+.diag ul { margin: 4px 0 0 16px; padding: 0; color: var(--tenue); }
+.icono { display: inline-block; width: 22px; height: 20px; }
+#barras .barra { display: grid; grid-template-columns: 84px 1fr 82px; align-items: center; gap: 6px; margin: 6px 0; }
+#barras .pista { position: relative; height: 14px; background: #f7f7f7; border: 1px solid #999; }
+#barras .normal { position: absolute; top: 0; bottom: 0; background: #cdd3da; }
+#barras .marca { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #555; }
+#barras .marca.hh { background: #222; width: 3px; }
+#barras .puntero { position: absolute; top: -4px; width: 0; height: 0; border-left: 6px solid transparent;
+                   border-right: 6px solid transparent; border-top: 9px solid var(--valor); transform: translateX(-6px); }
+#barras .txt { text-align: right; font-weight: 600; color: var(--valor); }
+
+/* ---------- tendencias y tablas ---------- */
+.graficas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 1100px) { .graficas { grid-template-columns: repeat(2, 1fr); } }
+canvas { width: 100%; height: 150px; background: #f7f7f7; border: 1px solid #c4c4c4; display: block; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tabla th, .tabla td { border-bottom: 1px solid #cfcfcf; padding: 4px 6px; text-align: left; }
+.tabla th { background: #dedede; font-weight: 600; }
+.tabla td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.prio { font-weight: 700; }
+.flujo li { margin: 4px 0; }
+code { background: #f4f4f4; padding: 0 3px; }
+
+#espVib, #espCor, #espEnv { height: 240px; }

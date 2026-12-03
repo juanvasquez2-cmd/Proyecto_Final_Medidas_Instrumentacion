@@ -1,0 +1,18 @@
+* Canal VT-101 - filtro antialias Sallen-Key (salida del PCB 482C05 -> AI0)
+* Netlist SPICE de referencia (mismo circuito que se monta en Proteus).
+* El amplificador se modela como fuente controlada de ganancia alta (TL072 ideal).
+
+* --- entrada: resonancia del rodamiento (3,2 kHz, 2 g) + resonancia de montaje (25 kHz) ---
+V1    N1  0   SIN(0 0.204 3200)
+V2    VIN N1  SIN(0 0.05 25000)
+
+* --- U2A: pasa-bajos Sallen-Key de ganancia unitaria ---
+R1    VIN X 10k
+R2    X   Y 10k
+C1    X   VOUT 3.9n
+C2    Y   0 1.8n
+EU2A  VOUT 0 Y VOUT 1e5
+
+.tran 1u 5m 0 1u
+.ac dec 100 100 100k
+.end

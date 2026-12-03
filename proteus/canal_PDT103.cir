@@ -1,0 +1,25 @@
+* Canal PDT-103 - acondicionamiento 4-20 mA -> 1-5 V con filtro Sallen-Key
+* Netlist SPICE de referencia (mismo circuito que se monta en Proteus).
+* Se puede abrir en LTspice o ngspice para comprobar los resultados de Proteus.
+* Los amplificadores se modelan como fuentes controladas de ganancia alta
+* (equivalente ideal del TL072 para este rango de frecuencias).
+
+* --- transmisor (lazo 4-20 mA) e interferencia inducida ---
+IDC   0 VIN DC 9.12m                       ; dP = 400 Pa -> 9,12 mA
+IINT  0 VIN SIN(0 0.4m 60)                  ; 0,4 mA a 60 Hz inducidos en el lazo
+RSH   VIN 0 250
+
+* --- U1A: seguidor de tensión ---
+EU1A  VB 0 VIN VB 1e5
+
+* --- U1B: pasa-bajos Sallen-Key de ganancia unitaria ---
+R1    VB X 10k
+R2    X  Y 10k
+C1    X  VOUT 2.2u
+C2    Y  0 1u
+EU1B  VOUT 0 Y VOUT 1e5
+
+* --- análisis ---
+.tran 0.1m 0.5 0 0.1m
+.ac dec 100 0.1 1k
+.end

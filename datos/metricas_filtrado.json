@@ -1,0 +1,96 @@
+{
+  "metricas": {
+    "vibracion": {
+      "v_rms_mm_s": 8.0,
+      "f_dominante_velocidad_Hz": 104.5,
+      "snr_antes_dB": 3.2,
+      "snr_despues_dB": 22.5,
+      "curtosis": 12.81,
+      "factor_cresta": 4.43,
+      "bpfo_envolvente_dB": 41.9,
+      "zona_ISO20816_3": "D"
+    },
+    "corriente": {
+      "i_rms_A": 10.438,
+      "f_dominante_Hz": 60.0,
+      "thd_%": 3.35,
+      "snr_antes_dB": 50.3,
+      "snr_despues_dB": 57.8
+    },
+    "presion": {
+      "rizado_antes_Pa": 1.1,
+      "rizado_despues_Pa": 0.011
+    }
+  },
+  "filtros_digitales": [
+    {
+      "canal": "VT-101 (severidad)",
+      "tipo": "Butterworth pasa-banda, orden 4",
+      "diseno_Hz": "10 y 1000",
+      "medido_-3dB_Hz": [
+        11.13,
+        898.28
+      ],
+      "ganancia_BPFO_dB": 0.0
+    },
+    {
+      "canal": "VT-101 (envolvente)",
+      "tipo": "Butterworth pasa-banda, orden 4",
+      "diseno_Hz": "2000 y 5000",
+      "medido_-3dB_Hz": [
+        2098.93,
+        4808.42
+      ],
+      "ganancia_3200Hz_dB": -0.0
+    },
+    {
+      "canal": "IT-102",
+      "tipo": "Butterworth pasa-bajos, orden 4",
+      "diseno_Hz": "1000",
+      "medido_-3dB_Hz": [
+        896.11
+      ],
+      "ganancia_780Hz_dB": -1.1
+    },
+    {
+      "canal": "PDT-103 / TT-104",
+      "tipo": "Butterworth pasa-bajos, orden 2",
+      "diseno_Hz": "2",
+      "medido_-3dB_Hz": [
+        1.6
+      ],
+      "ganancia_60Hz_dB": -118.2
+    }
+  ],
+  "ventanas": [
+    {
+      "ventana": "Rectangular",
+      "bpfo_mm_s": 5.801,
+      "error_%": -27.5,
+      "fuga_a_8Hz_dB": -25.0
+    },
+    {
+      "ventana": "Hann",
+      "bpfo_mm_s": 7.104,
+      "error_%": -11.2,
+      "fuga_a_8Hz_dB": -61.2
+    },
+    {
+      "ventana": "Flat-top",
+      "bpfo_mm_s": 7.998,
+      "error_%": -0.0,
+      "fuga_a_8Hz_dB": -74.5
+    }
+  ],
+  "antialias_VT101": {
+    "R1=R2_ohm": 10000.0,
+    "C1_F": 3.9e-09,
+    "C2_F": 1.8e-09,
+    "fc_Hz": 6007.0,
+    "Q": 0.736,
+    "gan_3k2Hz_dB": -0.16,
+    "gan_nyquist_dB": -13.2,
+    "gan_25kHz_dB": -24.7,
+    "alias_de_25kHz_en_Hz": 600.0
+  }
+}

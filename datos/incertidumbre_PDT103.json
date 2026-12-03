@@ -1,0 +1,57 @@
+{
+  "medicion_Pa": 400.0,
+  "u_combinada_Pa": 2.95,
+  "U_expandida_k2_Pa": 5.9,
+  "U_relativa_%": 1.47,
+  "fuentes": [
+    {
+      "fuente": "Exactitud del transmisor (±0,25 % FS)",
+      "valor_Pa": 3.125,
+      "distribucion": "rectangular",
+      "u_Pa": 1.804,
+      "aporte_%": 37.4
+    },
+    {
+      "fuente": "Efecto térmico (±0,02 % FS/°F, ΔT = ±5 °C = 9 °F)",
+      "valor_Pa": 2.25,
+      "distribucion": "rectangular",
+      "u_Pa": 1.299,
+      "aporte_%": 19.4
+    },
+    {
+      "fuente": "Estabilidad (±1 % FS/año, recalibración cada 3 meses)",
+      "valor_Pa": 3.125,
+      "distribucion": "rectangular",
+      "u_Pa": 1.804,
+      "aporte_%": 37.4
+    },
+    {
+      "fuente": "Resistencia shunt 250 Ω (±0,1 %)",
+      "valor_Pa": 0.713,
+      "distribucion": "rectangular",
+      "u_Pa": 0.411,
+      "aporte_%": 1.9
+    },
+    {
+      "fuente": "Exactitud absoluta DAQ, rango ±10 V (2,69 mV)",
+      "valor_Pa": 0.841,
+      "distribucion": "rectangular",
+      "u_Pa": 0.485,
+      "aporte_%": 2.7
+    },
+    {
+      "fuente": "Cuantización 16 bits (1 LSB = 0,305 mV)",
+      "valor_Pa": 0.095,
+      "distribucion": "rectangular (ancho 1 LSB)",
+      "u_Pa": 0.028,
+      "aporte_%": 0.0
+    },
+    {
+      "fuente": "Ruido del transmisor (Tipo A, σ = 0,3 Pa, 1 muestra)",
+      "valor_Pa": 0.3,
+      "distribucion": "normal",
+      "u_Pa": 0.3,
+      "aporte_%": 1.0
+    }
+  ]
+}

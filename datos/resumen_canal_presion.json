@@ -1,0 +1,38 @@
+{
+  "filtro": {
+    "fc_Hz": 10.73,
+    "Q": 0.742,
+    "gan_60Hz_dB": -29.9,
+    "gan_180Hz_dB": -49.0,
+    "rizado_entrada_mV": 92.0,
+    "rizado_salida_mV": 3.13
+  },
+  "cuantizacion": {
+    "lsb_mV": 0.3052,
+    "lsb_Pa": 0.0954,
+    "error_rms_LSB": 0.276,
+    "snr_teorico_dB": 98.1
+  },
+  "mitigacion_PDT": [
+    {
+      "caso": "NRSE, sin filtro, 1 muestra",
+      "error_max_Pa": 42.715
+    },
+    {
+      "caso": "DIFF, sin filtro, 1 muestra",
+      "error_max_Pa": 40.255
+    },
+    {
+      "caso": "DIFF + Sallen-Key, 1 muestra",
+      "error_max_Pa": 1.059
+    },
+    {
+      "caso": "DIFF + Sallen-Key + filtro digital 2 Hz + promedio 0,5 s",
+      "error_max_Pa": 0.004
+    }
+  ],
+  "vibracion_modo": {
+    "NRSE": 2.448,
+    "DIFF": 1.606
+  }
+}
